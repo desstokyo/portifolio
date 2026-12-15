@@ -374,7 +374,6 @@
 
     <!-- =========================================================================
          4. SEÇÃO ESPECIALIDADES ("O QUE EU FOTOGRAFO")
-         Enquadramento ajustado individualmente para centralizar cada assunto
     ========================================================================== -->
     <section id="coberturas" class="py-20 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
@@ -419,10 +418,10 @@
                     </div>
                 </div>
 
-                <!-- Card 2: veigh (3).webp (subido para centralizar o artista) -->
+                <!-- Card 2: veigh (3).webp (cabeça/corpo visíveis, permitindo corte leve nos pés) -->
                 <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
                     <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
-                        <img src="fotos/veigh%20(3).webp" alt="Shows, Festivais & Música ao Vivo" loading="lazy" class="w-full h-full object-cover object-[50%_75%] group-hover:scale-105 transition-transform duration-500">
+                        <img src="fotos/veigh%20(3).webp" alt="Shows, Festivais & Música ao Vivo" loading="lazy" class="w-full h-full object-cover object-[50%_28%] group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
                         <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition z-10">
@@ -442,7 +441,7 @@
                     </div>
                 </div>
 
-                <!-- Card 3: oficina (5).webp (subido para centralizar a participante) -->
+                <!-- Card 3: oficina (5).webp -->
                 <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
                     <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
                         <img src="fotos/oficina%20(5).webp" alt="Oficinas, Workshops & Eventos Corporativos" loading="lazy" class="w-full h-full object-cover object-[50%_78%] group-hover:scale-105 transition-transform duration-500">
@@ -465,7 +464,7 @@
                     </div>
                 </div>
 
-                <!-- Card 4: beach (10).webp (centralizado mantendo a cabeça inteira) -->
+                <!-- Card 4: beach (10).webp -->
                 <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
                     <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
                         <img src="fotos/beach%20(10).webp" alt="Esportes, Torneios & Beach Tennis" loading="lazy" class="w-full h-full object-cover object-[50%_22%] group-hover:scale-105 transition-transform duration-500">
@@ -875,7 +874,7 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // 2. Galeria Geral completa centralizada (object-center)
+        // 2. Galeria Geral completa centralizada (sem IMG_0251 e IMG_0257)
         const trabalhosData = [];
 
         // Espetáculos & Shows: forro-cirsence (1..7), quando-acordei (1..9 + quando-acordei), tigela (1..6), veigh (1..4)
@@ -923,7 +922,7 @@
                 category: 'espetaculos',
                 categoryLabel: 'Espetáculos & Shows',
                 src: `fotos/veigh (${i}).webp`,
-                posClass: 'object-center'
+                posClass: i === 3 ? 'object-[50%_28%]' : 'object-center'
             });
         }
 
@@ -970,7 +969,7 @@
             });
         }
 
-        // Rio & Registros: rio (1..6), IMG_0251, IMG_0257
+        // Rio & Registros: rio (1..6)
         for (let i = 1; i <= 6; i++) {
             trabalhosData.push({
                 title: `Rio — Registro 0${i}`,
@@ -980,16 +979,6 @@
                 posClass: 'object-center'
             });
         }
-
-        ['IMG_0251', 'IMG_0257'].forEach((nome) => {
-            trabalhosData.push({
-                title: `Registro — ${nome}`,
-                category: 'viagens',
-                categoryLabel: 'Rio & Registros',
-                src: `fotos/${nome}.webp`,
-                posClass: 'object-center'
-            });
-        });
 
         // Atualiza contador do botão "Todos"
         document.getElementById('filter-all-btn').textContent = `Todos (${trabalhosData.length})`;
