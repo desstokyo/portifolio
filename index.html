@@ -51,7 +51,6 @@
     </script>
 
     <style>
-        /* Variáveis CSS para ajustes rápidos da paleta */
         :root {
             --bg-primary: #070707;
             --surface-card: #110E0C;
@@ -63,14 +62,13 @@
             --border-warm: rgba(200, 182, 163, 0.14);
         }
 
-        /* Textura sutil e fundo preto puro */
         body {
             background-color: var(--bg-primary);
             color: var(--text-beige);
             overflow-x: hidden;
         }
 
-        /* Estilo padrão para os espaços reservados de fotos (Placeholders) */
+        /* Estilo padrão para espaço reservado (usado na seção Sobre) */
         .photo-slot {
             background: radial-gradient(circle at 30% 25%, #1E1713 0%, #120E0B 65%, #090807 100%);
             border: 1px dashed rgba(200, 182, 163, 0.25);
@@ -84,7 +82,6 @@
             background: radial-gradient(circle at 30% 25%, #261D17 0%, #16110E 65%, #0C0A09 100%);
         }
 
-        /* Padrão geométrico sutil nos placeholders */
         .photo-slot::before {
             content: '';
             position: absolute;
@@ -102,7 +99,6 @@
             border: 1px solid rgba(200, 182, 163, 0.14);
         }
 
-        /* Animação suave de entrada */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
@@ -115,35 +111,12 @@
 <body class="font-sans antialiased selection:bg-caramel-600 selection:text-sand-100">
 
     <!-- =========================================================================
-         GUIA RÁPIDO PARA VOCÊ (PODE SER FECHADO OU REMOVIDO DEPOIS)
-         Estrutura recomendada no seu computador / GitHub:
-         📁 meu-portfolio/
-            ├── index.html   (este arquivo)
-            └── 📁 fotos/    (crie esta pasta e salve suas imagens em .webp ou .jpg)
-    ========================================================================== -->
-    <div id="setup-banner" class="bg-noir-850 border-b border-noir-800 text-sand-300 text-xs py-2.5 px-4 relative z-50">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-caramel-600/30 text-caramel-400">
-                    <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
-                </span>
-                <span>
-                    <strong class="text-sand-100">Estrutura de Eventos Pronta:</strong> Os quadros tracejados mostram o nome exato de cada foto para você salvar na pasta <code class="bg-noir-950 px-1.5 py-0.5 rounded text-caramel-400">fotos/</code>.
-                </span>
-            </div>
-            <button onclick="document.getElementById('setup-banner').style.display='none'" class="text-sand-400 hover:text-sand-100 underline transition">
-                Ocultar aviso
-            </button>
-        </div>
-    </div>
-
-    <!-- =========================================================================
          1. HEADER / NAVEGAÇÃO PRINCIPAL
     ========================================================================== -->
     <header class="sticky top-0 z-40 glass-dark border-b border-noir-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
-            <!-- Logo Minimalista (Edite seu nome aqui) -->
+            <!-- Logo Minimalista -->
             <a href="#inicio" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-full bg-noir-850 border border-caramel-600/40 flex items-center justify-center text-sand-200 group-hover:border-caramel-400 group-hover:rotate-45 transition-all duration-500">
                     <i data-lucide="aperture" class="w-5 h-5 text-caramel-400"></i>
@@ -173,7 +146,6 @@
                     <span>Solicitar Orçamento</span>
                 </a>
                 
-                <!-- Botão Hamburger Mobile -->
                 <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-full bg-noir-850 border border-noir-800 text-sand-200 hover:text-white">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
@@ -183,908 +155,19 @@
         <!-- Menu Mobile Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden bg-noir-900 border-b border-noir-800 px-6 py-4 space-y-2">
             <a href="#inicio" class="block py-2 text-sand-100 font-medium">Início</a>
-            <a href="#sobre" class="block py-2 text-sand-300 hover:text-sand-100">Sobre Mim</a>
-            <a href="#coberturas" class="block py-2 text-sand-300 hover:text-sand-100">Coberturas</a>
             <a href="#portfolio" class="block py-2 text-sand-300 hover:text-sand-100">Portfólio</a>
-            <a href="#processo" class="block py-2 text-sand-300 hover:text-sand-100">Como Trabalho</a>
+            <a href="#coberturas" class="block py-2 text-sand-300 hover:text-sand-100">Especialidades</a>
+            <a href="#sobre" class="block py-2 text-sand-300 hover:text-sand-100">Sobre Mim</a>
+            <a href="#processo" class="block py-2 text-sand-300 hover:text-sand-100">Processo</a>
             <a href="#depoimentos" class="block py-2 text-sand-300 hover:text-sand-100">Depoimentos</a>
             <a href="#contato" class="block py-2 text-caramel-400 font-medium">Verificar Data & Orçamento</a>
         </div>
     </header>
 
     <!-- =========================================================================
-         2. HERO SECTION (FOCO EM EVENTOS & CELEBRAÇÕES)
-    ========================================================================== -->
-    <section id="inicio" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
-        <!-- Luz ambiente sutil em prata frio ao fundo -->
-        <div class="absolute top-20 left-1/4 w-96 h-96 bg-white/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-80 h-80 bg-zinc-400/[0.04] rounded-full blur-[100px] pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                
-                <!-- Coluna Esquerda: Tipografia Editorial e CTAs -->
-                <div class="lg:col-span-6 space-y-7 animate-fade-up">
-                    <div class="inline-flex items-center gap-3">
-                        <span class="text-xs font-semibold uppercase tracking-[0.26em] text-caramel-400">Fotografia de Eventos & Celebrações</span>
-                        <span class="w-10 h-[1px] bg-caramel-600/60"></span>
-                    </div>
-
-                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-[66px] font-semibold leading-[1.06] text-sand-100">
-                        Eternizando a <br>
-                        <span class="relative inline-block text-caramel-400 italic font-normal">
-                            energia
-                            <!-- Sublinhado orgânico inspirado na referência -->
-                            <svg class="w-full h-3 -mt-1 text-caramel-600" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
-                                <path d="M2 9C45 3 95 11 140 5C165 2 185 7 198 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                            </svg>
-                        </span>
-                        de cada celebração.
-                    </h1>
-
-                    <p class="text-sand-300/90 text-base sm:text-lg max-w-lg leading-relaxed font-light">
-                        Cobertura documental com olhar atento aos abraços espontâneos, luz natural, flash criativo na pista e entrega rápida de prévias para você reviver cada segundo.
-                    </p>
-
-                    <!-- Botões de Ação -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#portfolio" class="inline-flex items-center gap-2.5 bg-sand-100 hover:bg-white text-noir-950 font-semibold px-7 py-3.5 rounded-full transition shadow-lg shadow-white/10">
-                            <span>Ver Coberturas</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#contato" class="inline-flex items-center gap-2.5 bg-noir-900 hover:bg-noir-850 text-sand-200 border border-noir-800 hover:border-caramel-500 font-medium px-6 py-3.5 rounded-full transition">
-                            <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-sand-100">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            </span>
-                            <span>Orçar Evento</span>
-                        </a>
-                    </div>
-
-                    <!-- Redes Sociais Minimalistas -->
-                    <div class="pt-4 flex items-center gap-4">
-                        <span class="text-xs uppercase tracking-widest text-sand-400">Acompanhe:</span>
-                        <div class="flex items-center gap-2.5">
-                            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
-                                <i data-lucide="instagram" class="w-4 h-4"></i>
-                            </a>
-                            <a href="#" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
-                                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            </a>
-                            <a href="#" aria-label="Galeria de Clientes" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
-                                <i data-lucide="camera" class="w-4 h-4"></i>
-                            </a>
-                            <a href="#contato" aria-label="Email" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
-                                <i data-lucide="mail" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Coluna Direita: Arco Orgânico (4:5) + Badge Flutuante -->
-                <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
-                    <div class="relative w-full max-w-[440px]">
-                        
-                        <!-- Frase manuscrita com seta apontando para a foto -->
-                        <div class="hidden sm:flex flex-col items-center absolute -left-24 top-8 z-20 select-none pointer-events-none">
-                            <p class="font-script text-2xl text-sand-300 leading-tight -rotate-6 text-center">
-                                Histórias reais, <br> sem poses forçadas
-                            </p>
-                            <svg class="w-14 h-12 text-caramel-400 mt-1 ml-8" viewBox="0 0 60 50" fill="none">
-                                <path d="M6 4C10 26 28 38 50 40M50 40L41 33M50 40L42 46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-
-                        <!-- Formas geométricas decorativas em cinza grafite e prata ao redor do arco -->
-                        <div class="absolute -bottom-4 -left-4 w-28 h-44 bg-zinc-700 rounded-bl-[48px] rounded-tr-2xl opacity-90 z-0"></div>
-                        <div class="absolute top-12 -right-4 w-24 h-48 bg-noir-850 border border-zinc-700/60 rounded-tr-[48px] rounded-bl-2xl z-0"></div>
-                        
-                        <!-- Risquinhos decorativos no topo direito -->
-                        <svg class="absolute -top-5 right-6 w-8 h-8 text-caramel-400 z-20" viewBox="0 0 32 32" fill="none">
-                            <path d="M6 12L12 4M16 14L23 6M22 20L29 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-
-                        <!-- =========================================================
-                             ESPAÇO DA FOTO PRINCIPAL DE EVENTO (PROPORÇÃO 4:5)
-                             Quando tiver a foto, substitua a div .photo-slot por:
-                             <img src="fotos/hero-evento.webp" alt="Cobertura de evento" class="w-full h-full object-cover rounded-t-full rounded-b-[22px]">
-                        ========================================================== -->
-                        <div class="relative z-10 w-full aspect-[4/5] rounded-t-full rounded-b-[28px] p-2 bg-noir-900 border border-noir-800 shadow-2xl">
-                            <div class="photo-slot w-full h-full rounded-t-full rounded-b-[22px] flex flex-col items-center justify-center p-8 text-center">
-                                <div class="w-16 h-16 rounded-full bg-noir-900/90 border border-caramel-600/40 flex items-center justify-center text-caramel-400 mb-4 shadow-inner">
-                                    <i data-lucide="camera" class="w-7 h-7"></i>
-                                </div>
-                                <span class="font-serif text-xl text-sand-100 mb-1">Foto Principal de Evento</span>
-                                <p class="text-xs text-sand-400 max-w-[235px] leading-relaxed mb-3">
-                                    Escolha um clique vibrante de brinde, pista de dança, cerimônia ou emoção espontânea (proporção 4:5).
-                                </p>
-                                <span class="inline-block text-[11px] font-mono bg-noir-950/90 text-caramel-400 border border-noir-800 px-3 py-1 rounded-full">
-                                    fotos/hero-evento.webp
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Badge Flutuante Glassmorphism (Prévias em 24h / +150 Eventos) -->
-                        <div class="glass-dark absolute bottom-10 -right-3 sm:-right-7 z-20 px-5 py-4 rounded-2xl shadow-2xl space-y-2.5 max-w-[225px]">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-caramel-600/25 border border-caramel-500/40 flex items-center justify-center text-caramel-400 shrink-0">
-                                    <i data-lucide="zap" class="w-4 h-4"></i>
-                                </div>
-                                <div>
-                                    <div class="font-serif text-base font-bold text-sand-100 leading-none">Prévias em 24h</div>
-                                    <div class="text-[11px] text-sand-400 mt-0.5">Cliques selecionados no dia seguinte</div>
-                                </div>
-                            </div>
-                            <div class="h-[1px] bg-noir-800"></div>
-                            <div class="flex items-center justify-between text-xs px-1">
-                                <span class="text-sand-300 font-medium">+150 Eventos Cobertos</span>
-                                <span class="w-2 h-2 rounded-full bg-caramel-400"></span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         3. SEÇÃO SOBRE MIM (FOTÓGRAFA DE EVENTOS EM AÇÃO)
-    ========================================================================== -->
-    <section id="sobre" class="py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="relative bg-noir-900 border border-noir-800 rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-2xl">
-                
-                <!-- Detalhe decorativo lateral em marrom caramelo -->
-                <div class="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-20 bg-caramel-600 rounded-full"></div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    
-                    <!-- Coluna 1: Slot Fotógrafa em Ação -->
-                    <div class="lg:col-span-4">
-                        <div class="photo-slot aspect-[4/3.8] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                            <div class="w-12 h-12 rounded-full bg-noir-900/90 border border-caramel-600/40 flex items-center justify-center text-caramel-400 mb-2.5">
-                                <i data-lucide="camera" class="w-5 h-5"></i>
-                            </div>
-                            <span class="font-serif text-base text-sand-100">Fotógrafa em Ação</span>
-                            <p class="text-[11px] text-sand-400 mt-1 max-w-[200px]">
-                                Uma foto sua fotografando um evento ou com seu equipamento.
-                            </p>
-                            <span class="text-[11px] font-mono text-caramel-400 mt-2.5 bg-noir-950/90 px-3 py-1 rounded-full border border-noir-800">
-                                fotos/fotografa-acao.webp
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Coluna 2: Texto de Apresentação no Feminino -->
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel-400">Sobre Mim</span>
-                            <span class="w-8 h-[1px] bg-caramel-600/60"></span>
-                        </div>
-
-                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-sand-100 leading-tight">
-                            Olá, sou <span class="text-caramel-400 italic">[Seu Nome]</span>
-                        </h2>
-
-                        <p class="text-sand-300 text-sm sm:text-base leading-relaxed font-light">
-                            Acredito que os melhores registros de um evento acontecem quando ninguém está olhando para a câmera. Com presença discreta e olhar atento, capturo as risadas altas, os brindes, a energia da pista de dança e todos os detalhes que passam rápido demais para quem está vivendo a festa.
-                        </p>
-
-                        <div class="pt-2">
-                            <a href="#contato" class="inline-flex items-center gap-2 bg-sand-200 hover:bg-sand-100 text-noir-950 font-medium text-sm px-6 py-3 rounded-full transition">
-                                <span>Consultar Disponibilidade</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Coluna 3: 3 Pilares Específicos de Eventos -->
-                    <div class="lg:col-span-3 space-y-5 lg:border-l lg:border-noir-800 lg:pl-8">
-                        
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-11 h-11 rounded-full bg-caramel-600/15 border border-caramel-600/30 flex items-center justify-center text-caramel-400 shrink-0">
-                                <i data-lucide="eye" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-semibold text-sand-100">Olhar Documental</h3>
-                                <p class="text-xs text-sand-400">Emoções reais sem poses forçadas</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-11 h-11 rounded-full bg-caramel-600/15 border border-caramel-600/30 flex items-center justify-center text-caramel-400 shrink-0">
-                                <i data-lucide="zap" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-semibold text-sand-100">Prévias em 24h</h3>
-                                <p class="text-xs text-sand-400">Fotos selecionadas no dia seguinte</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-11 h-11 rounded-full bg-caramel-600/15 border border-caramel-600/30 flex items-center justify-center text-caramel-400 shrink-0">
-                                <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-semibold text-sand-100">Equipamento Backup</h3>
-                                <p class="text-xs text-sand-400">Segurança total em qualquer luz</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         4. SEÇÃO TIPOS DE EVENTOS ("COBERTURAS")
-    ========================================================================== -->
-    <section id="coberturas" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            
-            <!-- Cabeçalho da Seção -->
-            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-                <div class="inline-flex items-center justify-center gap-3">
-                    <span class="w-8 h-[1px] bg-caramel-600"></span>
-                    <span class="text-xs font-semibold uppercase tracking-[0.28em] text-caramel-400">Especialidades</span>
-                    <span class="w-8 h-[1px] bg-caramel-600"></span>
-                </div>
-                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-sand-100">
-                    Tipos de <span class="text-caramel-400 italic font-normal">Eventos</span>
-                </h2>
-                <p class="text-sm text-sand-400 font-light">
-                    Cobertura personalizada para celebrações íntimas, grandes festas e encontros corporativos.
-                </p>
-            </div>
-
-            <!-- Grid de 4 Cards de Tipos de Eventos -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Card 1: Casamentos & Mini Weddings -->
-                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/50 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/evento-casamento.webp</span>
-                    </div>
-                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
-                            <i data-lucide="heart" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Casamentos & Mini Weddings</h3>
-                            <p class="text-xs text-sand-400 leading-relaxed">
-                                Do making of à pista de dança: cada olhar, voto e abraço registrado com sensibilidade.
-                            </p>
-                        </div>
-                        <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Casamento / Mini Wedding')" aria-label="Orçar Casamento" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Aniversários & 15 Anos -->
-                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/50 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/evento-aniversario.webp</span>
-                    </div>
-                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
-                            <i data-lucide="sparkles" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Aniversários & 15 Anos</h3>
-                            <p class="text-xs text-sand-400 leading-relaxed">
-                                Festas de debutante, aniversários adultos e infantis com energia, decoração e espontaneidade.
-                            </p>
-                        </div>
-                        <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Aniversário / 15 Anos')" aria-label="Orçar Aniversário" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Eventos Corporativos & Marcas -->
-                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/50 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/evento-corporativo.webp</span>
-                    </div>
-                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
-                            <i data-lucide="briefcase" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Eventos Corporativos & Marcas</h3>
-                            <p class="text-xs text-sand-400 leading-relaxed">
-                                Lançamentos, palestras, workshops e jantares empresariais com entrega ágil para imprensa e redes.
-                            </p>
-                        </div>
-                        <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Evento Corporativo / Marca')" aria-label="Orçar Corporativo" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Festas, Shows & Confraternizações -->
-                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/50 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/evento-festa.webp</span>
-                    </div>
-                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
-                            <i data-lucide="music" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Festas, Shows & Confraternizações</h3>
-                            <p class="text-xs text-sand-400 leading-relaxed">
-                                Iluminação noturna, flash criativo em movimento e toda a vibração da pista e do palco.
-                            </p>
-                        </div>
-                        <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Festa / Show / Confraternização')" aria-label="Orçar Festa ou Show" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         5. SEÇÃO PORTFÓLIO ("COBERTURAS SELECIONADAS" + FILTRO + LIGHTBOX)
-    ========================================================================== -->
-    <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 bg-noir-900/40 border-y border-noir-800/60">
-        <div class="max-w-7xl mx-auto">
-            
-            <!-- Cabeçalho + Filtros -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-                <div class="space-y-2">
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-caramel-400">Meu Portfólio</span>
-                        <span class="w-8 h-[1px] bg-caramel-600"></span>
-                    </div>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-sand-100">
-                        Coberturas <span class="text-caramel-400 italic font-normal">Selecionadas</span>
-                    </h2>
-                </div>
-
-                <!-- Botões de Filtro Interativos por Categoria de Evento -->
-                <div class="flex flex-wrap items-center gap-2" id="portfolio-filters">
-                    <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-caramel-600 text-sand-100 transition">
-                        Todos (08)
-                    </button>
-                    <button data-filter="casamentos" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/50 transition">
-                        Casamentos
-                    </button>
-                    <button data-filter="aniversarios" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/50 transition">
-                        Aniversários & 15 Anos
-                    </button>
-                    <button data-filter="corporativo" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/50 transition">
-                        Corporativo
-                    </button>
-                    <button data-filter="festas" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/50 transition">
-                        Festas & Noite
-                    </button>
-                </div>
-            </div>
-
-            <!-- Grid de 8 Slots Elegantes para Eventos -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="portfolio-grid">
-                
-                <!-- Evento 01 -->
-                <div data-category="casamentos" onclick="openLightbox('Casamento Clara & Henrique', 'Casamentos • Villa Jardins — Out/2025', 'fotos/evento-01.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Casamentos</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Casamento Clara & Henrique</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Villa Jardins • Out 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-01.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Casamentos • Out 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Clara & Henrique</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 02 -->
-                <div data-category="aniversarios" onclick="openLightbox('15 Anos — Sofia Martins', 'Aniversários & 15 Anos • Espaço Lumière — Set/2025', 'fotos/evento-02.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Aniversários & 15 Anos</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">15 Anos — Sofia Martins</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Espaço Lumière • Set 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-02.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">15 Anos • Set 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Sofia Martins</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 03 -->
-                <div data-category="corporativo" onclick="openLightbox('Lançamento Coleção Atelier', 'Corporativo • Casa Contemporânea — Ago/2025', 'fotos/evento-03.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Corporativo</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Lançamento de Marca</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Casa Contemporânea • Ago 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-03.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Corporativo • Ago 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Lançamento de Marca</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 04 -->
-                <div data-category="festas" onclick="openLightbox('Noite & Pista — Sunset Rooftop', 'Festas & Noite • Rooftop Central — Jul/2025', 'fotos/evento-04.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Festas & Noite</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Sunset & Pista Rooftop</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Rooftop Central • Jul 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-04.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Festas & Noite • Jul 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Sunset Rooftop</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 05 -->
-                <div data-category="casamentos" onclick="openLightbox('Mini Wedding ao Ar Livre', 'Casamentos • Fazenda Serra — Jun/2025', 'fotos/evento-05.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Casamentos</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Mini Wedding no Campo</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Fazenda Serra • Jun 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-05.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Casamentos • Jun 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Mini Wedding no Campo</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 06 -->
-                <div data-category="aniversarios" onclick="openLightbox('Celebração 30 Anos — Helena', 'Aniversários & 15 Anos • Bistrô Jardim — Mai/2025', 'fotos/evento-06.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Aniversários & 15 Anos</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Jantar & Brinde 30 Anos</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Bistrô Jardim • Mai 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-06.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Aniversários • Mai 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Jantar 30 Anos</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 07 -->
-                <div data-category="corporativo" onclick="openLightbox('Summit Mulheres Criativas', 'Corporativo • Auditório Paulista — Abr/2025', 'fotos/evento-07.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Corporativo</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Palestra & Networking</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Auditório Paulista • Abr 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-07.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Corporativo • Abr 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Palestra & Networking</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Evento 08 -->
-                <div data-category="festas" onclick="openLightbox('Flash Criativo — Festa Gala', 'Festas & Noite • Clube Histórico — Mar/2025', 'fotos/evento-08.webp')" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/70 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Festas & Noite</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Festa & Flash em Movimento</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Clube Histórico • Mar 2025</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/evento-08.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Festas & Noite • Mar 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Festa & Flash</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-sand-200 text-noir-950 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         6. SEÇÃO COMO FUNCIONA A COBERTURA (3 PASSOS CLAROS)
-    ========================================================================== -->
-    <section id="processo" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            
-            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-                <div class="inline-flex items-center justify-center gap-3">
-                    <span class="w-8 h-[1px] bg-caramel-600"></span>
-                    <span class="text-xs font-semibold uppercase tracking-[0.28em] text-caramel-400">Experiência Tranquila</span>
-                    <span class="w-8 h-[1px] bg-caramel-600"></span>
-                </div>
-                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-sand-100">
-                    Como Funciona a <span class="text-caramel-400 italic font-normal">Cobertura</span>
-                </h2>
-                <p class="text-sm text-sand-400 font-light">
-                    Um processo organizado do primeiro contato à entrega final para você aproveitar o evento sem preocupações.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-                
-                <!-- Passo 01 -->
-                <div class="bg-noir-900 border border-noir-800 rounded-[28px] p-8 relative hover:border-caramel-600/40 transition">
-                    <div class="flex items-center justify-between mb-6">
-                        <span class="font-serif text-4xl italic text-caramel-400/80">01.</span>
-                        <div class="w-11 h-11 rounded-2xl bg-caramel-600/15 border border-caramel-600/30 flex items-center justify-center text-caramel-400">
-                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-2.5">Alinhamento & Roteiro</h3>
-                    <p class="text-xs sm:text-sm text-sand-300/85 leading-relaxed font-light">
-                        Conversamos sobre o cronograma do evento, pessoas importantes, decoração e momentos-chave para que nenhum detalhe passe despercebido.
-                    </p>
-                </div>
-
-                <!-- Passo 02 -->
-                <div class="bg-noir-900 border border-noir-800 rounded-[28px] p-8 relative hover:border-caramel-600/40 transition">
-                    <div class="flex items-center justify-between mb-6">
-                        <span class="font-serif text-4xl italic text-caramel-400/80">02.</span>
-                        <div class="w-11 h-11 rounded-2xl bg-caramel-600/15 border border-caramel-600/30 flex items-center justify-center text-caramel-400">
-                            <i data-lucide="camera" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-2.5">Cobertura Discreta & Ágil</h3>
-                    <p class="text-xs sm:text-sm text-sand-300/85 leading-relaxed font-light">
-                        Chegada antecipada para registrar o ambiente intacto, seguida de acompanhamento leve, respeitando o ritmo natural dos convidados e da festa.
-                    </p>
-                </div>
-
-                <!-- Passo 03 -->
-                <div class="bg-noir-900 border border-noir-800 rounded-[28px] p-8 relative hover:border-caramel-600/40 transition">
-                    <div class="flex items-center justify-between mb-6">
-                        <span class="font-serif text-4xl italic text-caramel-400/80">03.</span>
-                        <div class="w-11 h-11 rounded-2xl bg-caramel-600/15 border border-caramel-600/30 flex items-center justify-center text-caramel-400">
-                            <i data-lucide="cloud-download" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-2.5">Galeria Online & Prévias</h3>
-                    <p class="text-xs sm:text-sm text-sand-300/85 leading-relaxed font-light">
-                        Você recebe uma seleção de prévias em até 24 horas para postar e compartilhar, seguida da galeria completa tratada em alta resolução.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         7. SEÇÃO DEPOIMENTOS DE CLIENTES DE EVENTOS
-    ========================================================================== -->
-    <section id="depoimentos" class="py-20 px-4 sm:px-6 lg:px-8 bg-noir-900/30 border-t border-noir-800/60">
-        <div class="max-w-7xl mx-auto">
-            
-            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-                <div class="inline-flex items-center justify-center gap-3">
-                    <span class="w-8 h-[1px] bg-caramel-600"></span>
-                    <span class="text-xs font-semibold uppercase tracking-[0.28em] text-caramel-400">Depoimentos</span>
-                    <span class="w-8 h-[1px] bg-caramel-600"></span>
-                </div>
-                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-sand-100">
-                    Histórias de Quem <span class="text-caramel-400 italic font-normal">Celebrou</span>
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <!-- Depoimento 1: Noiva -->
-                <div class="bg-noir-900 border border-noir-800 rounded-2xl p-6 flex items-start gap-4 hover:border-caramel-600/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-noir-850 border border-caramel-600/30 flex items-center justify-center text-caramel-400 font-serif text-lg shrink-0">
-                        CB
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-xs sm:text-sm text-sand-300 leading-relaxed italic">
-                            "No dia seguinte ao nosso casamento já recebemos prévias emocionantes! Ela capturou abraços e olhares que nem tínhamos visto na hora."
-                        </p>
-                        <div>
-                            <h4 class="text-sm font-semibold text-sand-100">Camila Borges</h4>
-                            <span class="block text-[11px] text-sand-400">Noiva • Mini Wedding</span>
-                            <div class="flex items-center gap-1 text-caramel-400 mt-1">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Depoimento 2: Mãe de Debutante -->
-                <div class="bg-noir-900 border border-noir-800 rounded-2xl p-6 flex items-start gap-4 hover:border-caramel-600/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-noir-850 border border-caramel-600/30 flex items-center justify-center text-caramel-400 font-serif text-lg shrink-0">
-                        PM
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-xs sm:text-sm text-sand-300 leading-relaxed italic">
-                            "Contratamos para os 15 anos da minha filha e foi a melhor escolha. Deixou todos os convidados à vontade e as fotos da pista ficaram incríveis!"
-                        </p>
-                        <div>
-                            <h4 class="text-sm font-semibold text-sand-100">Patrícia Mendes</h4>
-                            <span class="block text-[11px] text-sand-400">Mãe de Debutante • Festa 15 Anos</span>
-                            <div class="flex items-center gap-1 text-caramel-400 mt-1">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Depoimento 3: Organizador de Evento -->
-                <div class="bg-noir-900 border border-noir-800 rounded-2xl p-6 flex items-start gap-4 hover:border-caramel-600/40 transition">
-                    <div class="w-12 h-12 rounded-xl bg-noir-850 border border-caramel-600/30 flex items-center justify-center text-caramel-400 font-serif text-lg shrink-0">
-                        LF
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-xs sm:text-sm text-sand-300 leading-relaxed italic">
-                            "Pontualidade impecável e entrega super rápida para divulgação da nossa marca. Consegue registrar o ambiente e as conexões com muito bom gosto."
-                        </p>
-                        <div>
-                            <h4 class="text-sm font-semibold text-sand-100">Lucas Ferreira</h4>
-                            <span class="block text-[11px] text-sand-400">Produtor • Evento Corporativo</span>
-                            <div class="flex items-center gap-1 text-caramel-400 mt-1">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         8. BANNER CTA FINAL + FORMULÁRIO ESPECÍFICO PARA ORÇAMENTO DE EVENTO
-    ========================================================================== -->
-    <section id="contato" class="py-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="relative rounded-[32px] overflow-hidden bg-gradient-to-r from-noir-900 via-noir-850 to-zinc-800/40 border border-noir-800 p-8 sm:p-12 lg:p-14 shadow-2xl">
-                
-                <div class="absolute right-0 top-0 bottom-0 w-1/2 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_70%)] pointer-events-none"></div>
-
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    
-                    <!-- Texto de Chamada -->
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-xs font-semibold uppercase tracking-[0.28em] text-caramel-400">Reserve Sua Data</span>
-                            <span class="w-8 h-[1px] bg-caramel-600"></span>
-                        </div>
-
-                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-sand-100 leading-tight">
-                            Vamos Registrar o Seu <span class="text-caramel-400 italic font-normal">Evento?</span>
-                        </h2>
-
-                        <p class="text-sand-300 text-sm sm:text-base leading-relaxed font-light">
-                            Preencha os dados ao lado para verificar a disponibilidade da minha agenda e receber uma proposta personalizada por horas de cobertura.
-                        </p>
-
-                        <div class="pt-2 space-y-2.5 text-xs text-sand-300">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-noir-950/70 border border-noir-800 flex items-center justify-center text-caramel-400">
-                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                                </span>
-                                <span>Agenda aberta para eventos em 2026 e 2027</span>
-                            </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-noir-950/70 border border-noir-800 flex items-center justify-center text-caramel-400">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                </span>
-                                <span>Pacotes flexíveis por horas de cobertura</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Formulário Específico para Eventos (WhatsApp) -->
-                    <div class="lg:col-span-7">
-                        <form id="whatsapp-form" class="bg-noir-950/85 backdrop-blur-md border border-noir-800 rounded-2xl p-6 sm:p-7 space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs text-sand-400 mb-1.5">Seu Nome *</label>
-                                    <input type="text" id="client-name" required placeholder="Ex: Gabriela Santos" class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 placeholder-sand-400/50 outline-none transition">
-                                </div>
-                                <div>
-                                    <label class="block text-xs text-sand-400 mb-1.5">Tipo de Evento *</label>
-                                    <select id="event-type" class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 outline-none transition">
-                                        <option value="Casamento / Mini Wedding">Casamento / Mini Wedding</option>
-                                        <option value="Aniversário / 15 Anos">Aniversário / 15 Anos</option>
-                                        <option value="Evento Corporativo / Marca">Evento Corporativo / Marca</option>
-                                        <option value="Festa / Show / Confraternização">Festa / Show / Confraternização</option>
-                                        <option value="Outro Evento">Outro Evento</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs text-sand-400 mb-1.5">Data Prevista *</label>
-                                    <input type="date" id="event-date" required class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 outline-none transition [color-scheme:dark]">
-                                </div>
-                                <div>
-                                    <label class="block text-xs text-sand-400 mb-1.5">Cidade / Local do Evento *</label>
-                                    <input type="text" id="event-location" required placeholder="Ex: São Paulo - Espaço Jardim" class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 placeholder-sand-400/50 outline-none transition">
-                                </div>
-                            </div>
-
-                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-sand-100 hover:bg-white text-noir-950 font-semibold text-sm py-3.5 px-6 rounded-full transition shadow-lg shadow-white/10">
-                                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                                <span>Verificar Data & Orçar no WhatsApp</span>
-                            </button>
-                        </form>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================================================================
-         9. RODAPÉ ELEGANTE E LIMPO
-    ========================================================================== -->
-    <footer class="pt-14 pb-10 px-4 sm:px-6 lg:px-8 border-t border-noir-800/80 mt-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-noir-800/60">
-                
-                <!-- Logo Rodapé -->
-                <a href="#inicio" class="flex items-center gap-2.5">
-                    <i data-lucide="aperture" class="w-5 h-5 text-caramel-400"></i>
-                    <span class="font-serif text-xl font-semibold text-sand-100">
-                        Seu <span class="text-caramel-400 italic">Nome</span>
-                    </span>
-                </a>
-
-                <!-- Links Rápidos -->
-                <div class="flex flex-wrap justify-center gap-6 text-xs text-sand-400">
-                    <a href="#inicio" class="hover:text-sand-100 transition">Início</a>
-                    <a href="#coberturas" class="hover:text-sand-100 transition">Coberturas</a>
-                    <a href="#portfolio" class="hover:text-sand-100 transition">Portfólio</a>
-                    <a href="#processo" class="hover:text-sand-100 transition">Como Trabalho</a>
-                    <a href="#depoimentos" class="hover:text-sand-100 transition">Depoimentos</a>
-                    <a href="#contato" class="hover:text-sand-100 transition">Contato</a>
-                </div>
-
-                <!-- Ícones Sociais -->
-                <div class="flex items-center gap-3">
-                    <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
-                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-                    </a>
-                    <a href="#" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                    </a>
-                    <a href="#contato" aria-label="Email" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
-                        <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sand-400/70">
-                <p>© 2026 Seu Nome — Fotografia de Eventos & Celebrações. Todos os direitos reservados.</p>
-                <p>Registrando emoções reais com luz, espontaneidade e elegância.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =========================================================================
-         MODAL LIGHTBOX (VISUALIZAÇÃO AMPLIADA DAS COBERTURAS)
-    ========================================================================== -->
-    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-noir-950/95 backdrop-blur-lg flex items-center justify-center p-4">
-        <button onclick="closeLightbox()" aria-label="Fechar visualização" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-noir-900 border border-noir-800 text-sand-200 hover:text-white flex items-center justify-center transition">
-            <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-
-        <div class="max-w-3xl w-full bg-noir-900 border border-noir-800 rounded-3xl p-4 sm:p-6 text-center space-y-4 shadow-2xl">
-            <div class="photo-slot aspect-[4/3] w-full rounded-2xl flex flex-col items-center justify-center p-8">
-                <i data-lucide="camera" class="w-12 h-12 text-caramel-400 mb-3"></i>
-                <p class="font-serif text-2xl text-sand-100" id="lightbox-title">Nome do Evento</p>
-                <p class="text-xs text-sand-400 mt-1">
-                    Salve a imagem como <code id="lightbox-path" class="text-caramel-400 bg-noir-950 px-2 py-0.5 rounded">fotos/evento-01.webp</code> para exibi-la aqui em alta resolução.
-                </p>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 px-2">
-                <span id="lightbox-category" class="text-xs uppercase tracking-widest text-caramel-400 font-semibold">Categoria • Local</span>
-                <a href="#contato" onclick="closeLightbox()" class="text-xs text-sand-200 hover:text-caramel-400 underline">
-                    Orçar cobertura para um evento assim →
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================================
          2. HERO SECTION (FUNDO PRETO PURO + DETALHES MARROM CARAMELO E BEGE)
     ========================================================================== -->
     <section id="inicio" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
-        <!-- Luz ambiente sutil em marrom bronze quente ao fundo -->
         <div class="absolute top-20 left-1/4 w-96 h-96 bg-caramel-600/[0.08] rounded-full blur-[130px] pointer-events-none"></div>
         <div class="absolute bottom-10 right-10 w-80 h-80 bg-caramel-500/[0.06] rounded-full blur-[110px] pointer-events-none"></div>
 
@@ -1102,7 +185,6 @@
                         Eternizando a <br>
                         <span class="relative inline-block text-caramel-400 italic font-normal">
                             energia e a emoção
-                            <!-- Sublinhado orgânico em marrom caramelo -->
                             <svg class="w-full h-3 -mt-1 text-caramel-600" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
                                 <path d="M2 9C45 3 95 11 140 5C165 2 185 7 198 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                             </svg>
@@ -1111,7 +193,7 @@
                     </h1>
 
                     <p class="text-sand-400 text-base sm:text-lg max-w-lg leading-relaxed font-light">
-                        Cobertura documental para casamentos, 15 anos, festas e eventos corporativos com olhar sensível aos abraços espontâneos, luz natural e prévias entregues em 24 horas.
+                        Cobertura documental para espetáculos, eventos culturais, esportes, oficinas e celebrações com olhar sensível aos momentos espontâneos e prévias entregues em 24 horas.
                     </p>
 
                     <!-- Botões de Ação -->
@@ -1135,10 +217,10 @@
                             <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
                                 <i data-lucide="instagram" class="w-4 h-4"></i>
                             </a>
-                            <a href="#" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
+                            <a href="https://wa.me/5511965950973" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
                                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                             </a>
-                            <a href="#" aria-label="Behance" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
+                            <a href="#portfolio" aria-label="Galeria" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
                                 <i data-lucide="camera" class="w-4 h-4"></i>
                             </a>
                             <a href="#contato" aria-label="Email" class="w-9 h-9 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-300 hover:text-sand-100 hover:border-caramel-500 transition">
@@ -1148,50 +230,34 @@
                     </div>
                 </div>
 
-                <!-- Coluna Direita: Arco Orgânico (4:5) + Badge Flutuante -->
+                <!-- Coluna Direita: Arco Orgânico com forro-cirsence (1).webp -->
                 <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
                     <div class="relative w-full max-w-[440px]">
                         
-                        <!-- Frase manuscrita com seta apontando para a foto -->
                         <div class="hidden sm:flex flex-col items-center absolute -left-24 top-8 z-20 select-none pointer-events-none">
                             <p class="font-script text-2xl text-sand-300 leading-tight -rotate-6 text-center">
-                                Histórias reais, <br> luz natural e emoção
+                                Histórias reais, <br> sem poses forçadas
                             </p>
                             <svg class="w-14 h-12 text-caramel-400 mt-1 ml-8" viewBox="0 0 60 50" fill="none">
                                 <path d="M6 4C10 26 28 38 50 40M50 40L41 33M50 40L42 46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </div>
 
-                        <!-- Formas geométricas decorativas em marrom caramelo e espresso ao redor do arco -->
                         <div class="absolute -bottom-4 -left-4 w-28 h-44 bg-caramel-600 rounded-bl-[48px] rounded-tr-2xl opacity-90 z-0"></div>
                         <div class="absolute top-12 -right-4 w-24 h-48 bg-noir-850 border border-caramel-600/35 rounded-tr-[48px] rounded-bl-2xl z-0"></div>
                         
-                        <!-- Risquinhos decorativos no topo direito -->
                         <svg class="absolute -top-5 right-6 w-8 h-8 text-caramel-400 z-20" viewBox="0 0 32 32" fill="none">
                             <path d="M6 12L12 4M16 14L23 6M22 20L29 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
 
-                        <!-- =========================================================
-                             ESPAÇO DA FOTO PRINCIPAL DE EVENTO (PROPORÇÃO 4:5)
-                             Substitua a div .photo-slot abaixo por:
-                             <img src="fotos/hero.webp" alt="Cobertura de evento" class="w-full h-full object-cover rounded-t-full rounded-b-[22px]">
-                        ========================================================== -->
+                        <!-- Foto Principal: fotos/forro-cirsence (1).webp -->
                         <div class="relative z-10 w-full aspect-[4/5] rounded-t-full rounded-b-[28px] p-2 bg-noir-900 border border-noir-800 shadow-2xl">
-                            <div class="photo-slot w-full h-full rounded-t-full rounded-b-[22px] flex flex-col items-center justify-center p-8 text-center">
-                                <div class="w-16 h-16 rounded-full bg-noir-900/90 border border-caramel-600/40 flex items-center justify-center text-caramel-400 mb-4 shadow-inner">
-                                    <i data-lucide="camera" class="w-7 h-7"></i>
-                                </div>
-                                <span class="font-serif text-xl text-sand-100 mb-1">Foto Principal de Evento</span>
-                                <p class="text-xs text-sand-400 max-w-[235px] leading-relaxed mb-3">
-                                    Escolha um clique marcante de brinde, cerimônia, 15 anos ou pista de dança (proporção 4:5).
-                                </p>
-                                <span class="inline-block text-[11px] font-mono bg-noir-950/90 text-caramel-400 border border-noir-800 px-3 py-1 rounded-full">
-                                    fotos/hero.webp
-                                </span>
+                            <div class="w-full h-full rounded-t-full rounded-b-[22px] overflow-hidden bg-noir-950">
+                                <img src="fotos/forro-cirsence%20(1).webp" alt="Espetáculo Forró Circense — Cobertura de Evento" class="w-full h-full object-cover object-top">
                             </div>
                         </div>
 
-                        <!-- Badge Flutuante Glassmorphism (Prévias em 24h / Cobertura Completa) -->
+                        <!-- Badge Flutuante Glassmorphism -->
                         <div class="glass-dark absolute bottom-10 -right-3 sm:-right-7 z-20 px-5 py-4 rounded-2xl shadow-2xl space-y-2.5 max-w-[225px]">
                             <div class="flex items-center gap-3">
                                 <div class="w-9 h-9 rounded-xl bg-caramel-600/25 border border-caramel-500/40 flex items-center justify-center text-caramel-400 shrink-0">
@@ -1217,20 +283,18 @@
     </section>
 
     <!-- =========================================================================
-         3. SEÇÃO SOBRE MIM (FOTÓGRAFA DE EVENTOS EM AÇÃO)
+         3. SEÇÃO SOBRE MIM
     ========================================================================== -->
     <section id="sobre" class="py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
             <div class="relative bg-noir-900 border border-noir-800 rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-2xl">
                 
-                <!-- Detalhe decorativo lateral em marrom caramelo -->
                 <div class="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-20 bg-caramel-600 rounded-full"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     
-                    <!-- Coluna 1: Slot Fotógrafa em Ação (fotos/sobre.webp) -->
+                    <!-- Coluna 1: Slot Fotógrafa em Ação -->
                     <div class="lg:col-span-4">
-                        <!-- Substitua por: <img src="fotos/sobre.webp" alt="Fotógrafa em ação" loading="lazy" class="aspect-[4/3.8] w-full object-cover rounded-2xl"> -->
                         <div class="photo-slot aspect-[4/3.8] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
                             <div class="w-12 h-12 rounded-full bg-noir-900/90 border border-caramel-600/40 flex items-center justify-center text-caramel-400 mb-2.5">
                                 <i data-lucide="camera" class="w-5 h-5"></i>
@@ -1245,7 +309,7 @@
                         </div>
                     </div>
 
-                    <!-- Coluna 2: Texto de Apresentação no Feminino -->
+                    <!-- Coluna 2: Texto de Apresentação -->
                     <div class="lg:col-span-5 space-y-4">
                         <div class="flex items-center gap-2.5">
                             <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel-400">Sobre Mim</span>
@@ -1257,7 +321,7 @@
                         </h2>
 
                         <p class="text-sand-400 text-sm sm:text-base leading-relaxed font-light">
-                            Acredito que os melhores registros de um evento acontecem quando ninguém está olhando para a câmera. Com presença discreta e olhar atento, capturo os sorrisos genuínos, a energia da pista de dança e os momentos espontâneos que passam rápido demais para quem está vivendo a festa.
+                            Acredito que os melhores registros de um evento acontecem quando ninguém está olhando para a câmera. Com presença discreta e olhar atento, capturo a intensidade do palco, a concentração das oficinas, a energia do esporte e os encontros espontâneos.
                         </p>
 
                         <div class="pt-2">
@@ -1268,7 +332,7 @@
                         </div>
                     </div>
 
-                    <!-- Coluna 3: 3 Pilares Específicos de Eventos -->
+                    <!-- Coluna 3: 3 Pilares -->
                     <div class="lg:col-span-3 space-y-5 lg:border-l lg:border-noir-800 lg:pl-8">
                         
                         <div class="flex items-center gap-3.5">
@@ -1310,11 +374,11 @@
 
     <!-- =========================================================================
          4. SEÇÃO ESPECIALIDADES ("O QUE EU FOTOGRAFO")
+         1º: quando-acordei (7).webp | 2º: veigh (3).webp | 3º: oficina (5).webp | 4º: beach (10).webp
     ========================================================================== -->
     <section id="coberturas" class="py-20 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
             
-            <!-- Cabeçalho da Seção -->
             <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
                 <div class="inline-flex items-center justify-center gap-3">
                     <span class="w-8 h-[1px] bg-caramel-600"></span>
@@ -1325,107 +389,99 @@
                     O Que Eu <span class="text-caramel-400 italic font-normal">Fotografo</span>
                 </h2>
                 <p class="text-sm text-sand-400 font-light">
-                    Cobertura personalizada para celebrações íntimas, grandes festas e encontros corporativos.
+                    Cobertura personalizada para espetáculos, shows, oficinas, eventos esportivos e celebrações.
                 </p>
             </div>
 
             <!-- Grid de 4 Cards de Especialidades -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
-                <!-- Card 1: Casamentos & Mini Weddings -->
+                <!-- Card 1: quando-acordei (7).webp -->
                 <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <!-- Substitua por: <img src="fotos/servico-1.webp" alt="Casamentos e Mini Weddings" loading="lazy" class="aspect-[4/3] w-full object-cover rounded-[18px]"> -->
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/servico-1.webp</span>
+                    <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
+                        <img src="fotos/quando-acordei%20(7).webp" alt="Teatro, Circo & Artes Cênicas" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
-                            <i data-lucide="heart" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Casamentos & Mini Weddings</h3>
-                            <p class="text-xs text-sand-400 leading-relaxed">
-                                Do making of à pista de dança: cada olhar, voto e abraço registrado com sensibilidade.
-                            </p>
-                        </div>
-                        <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Casamento / Mini Wedding')" aria-label="Orçar Casamento" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Aniversários & 15 Anos -->
-                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <!-- Substitua por: <img src="fotos/servico-2.webp" alt="Aniversários e 15 Anos" loading="lazy" class="aspect-[4/3] w-full object-cover rounded-[18px]"> -->
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/servico-2.webp</span>
-                    </div>
-                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
+                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition z-10">
                             <i data-lucide="sparkles" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Aniversários & 15 Anos</h3>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Teatro, Circo & Artes Cênicas</h3>
                             <p class="text-xs text-sand-400 leading-relaxed">
-                                Festas de debutante, aniversários adultos e infantis com energia, decoração e espontaneidade.
+                                Expressão, iluminação cênica e movimento registrados com sensibilidade artística e respeito ao espetáculo.
                             </p>
                         </div>
                         <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Aniversário / 15 Anos')" aria-label="Orçar Aniversário" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
+                            <a href="#contato" onclick="selecionarTipoEvento('Espetáculo / Teatro / Cultura')" aria-label="Orçar Espetáculo" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card 3: Eventos Corporativos & Marcas -->
+                <!-- Card 2: veigh (3).webp -->
                 <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <!-- Substitua por: <img src="fotos/servico-3.webp" alt="Eventos Corporativos" loading="lazy" class="aspect-[4/3] w-full object-cover rounded-[18px]"> -->
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/servico-3.webp</span>
+                    <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
+                        <img src="fotos/veigh%20(3).webp" alt="Shows, Festivais & Música ao Vivo" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
-                            <i data-lucide="briefcase" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Eventos Corporativos & Marcas</h3>
-                            <p class="text-xs text-sand-400 leading-relaxed">
-                                Lançamentos, palestras, workshops e jantares empresariais com entrega ágil para imprensa e redes.
-                            </p>
-                        </div>
-                        <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Evento Corporativo / Marca')" aria-label="Orçar Corporativo" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Festas, Shows & Confraternizações -->
-                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
-                    <!-- Substitua por: <img src="fotos/servico-4.webp" alt="Festas e Shows" loading="lazy" class="aspect-[4/3] w-full object-cover rounded-[18px]"> -->
-                    <div class="photo-slot aspect-[4/3] rounded-[18px] flex flex-col items-center justify-center p-4 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-1.5"></i>
-                        <span class="text-[11px] font-mono text-sand-400">fotos/servico-4.webp</span>
-                    </div>
-                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
-                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition">
+                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition z-10">
                             <i data-lucide="music" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Festas, Shows & Confraternizações</h3>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Shows, Festivais & Palco</h3>
                             <p class="text-xs text-sand-400 leading-relaxed">
-                                Iluminação noturna, flash criativo em movimento e toda a vibração da pista e do palco.
+                                Iluminação noturna, atmosfera de palco, backstage e toda a vibração do público e dos artistas.
                             </p>
                         </div>
                         <div class="mt-5 flex justify-end">
-                            <a href="#contato" onclick="selecionarTipoEvento('Festa / Show / Confraternização')" aria-label="Orçar Festa ou Show" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
+                            <a href="#contato" onclick="selecionarTipoEvento('Show / Festival / Festa')" aria-label="Orçar Show" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: oficina (5).webp -->
+                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
+                    <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
+                        <img src="fotos/oficina%20(5).webp" alt="Oficinas, Workshops & Eventos Corporativos" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
+                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition z-10">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Oficinas, Workshops & Ações</h3>
+                            <p class="text-xs text-sand-400 leading-relaxed">
+                                Projetos educativos, encontros corporativos e atividades culturais com entrega ágil para divulgação e redes.
+                            </p>
+                        </div>
+                        <div class="mt-5 flex justify-end">
+                            <a href="#contato" onclick="selecionarTipoEvento('Oficina / Workshop / Corporativo')" aria-label="Orçar Oficina" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: beach (10).webp com object-[50%_15%] para não cortar a cabeça -->
+                <div class="group bg-noir-900 border border-noir-800 hover:border-caramel-600/60 rounded-[26px] p-3.5 transition-all duration-300 flex flex-col">
+                    <div class="aspect-[4/3] rounded-[18px] overflow-hidden bg-noir-950">
+                        <img src="fotos/beach%20(10).webp" alt="Esportes, Torneios & Beach Tennis" loading="lazy" class="w-full h-full object-cover object-[50%_15%] group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="px-2 pt-5 pb-2 flex-1 flex flex-col justify-between relative">
+                        <div class="w-10 h-10 rounded-xl bg-noir-850 border border-noir-800 flex items-center justify-center text-caramel-400 -mt-10 mb-3 shadow-lg group-hover:bg-caramel-600 group-hover:text-sand-100 transition z-10">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-1.5 leading-snug">Esportes, Torneios & Ação</h3>
+                            <p class="text-xs text-sand-400 leading-relaxed">
+                                Cobertura dinâmica de partidas, campeonatos de beach tennis, atletas em movimento e bastidores da competição.
+                            </p>
+                        </div>
+                        <div class="mt-5 flex justify-end">
+                            <a href="#contato" onclick="selecionarTipoEvento('Esportes / Torneio')" aria-label="Orçar Esportes" class="w-9 h-9 rounded-full border border-noir-800 group-hover:border-caramel-500 group-hover:bg-caramel-600 text-sand-300 group-hover:text-sand-100 flex items-center justify-center transition">
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
@@ -1437,7 +493,7 @@
     </section>
 
     <!-- =========================================================================
-         5. SEÇÃO PORTFÓLIO ("TRABALHOS SELECIONADOS" + FILTRO + LIGHTBOX)
+         5. SEÇÃO PORTFÓLIO ("TRABALHOS SELECIONADOS" — GALERIA GERAL)
     ========================================================================== -->
     <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 bg-noir-900/45 border-y border-noir-800/70">
         <div class="max-w-7xl mx-auto">
@@ -1456,209 +512,29 @@
 
                 <!-- Botões de Filtro Interativos -->
                 <div class="flex flex-wrap items-center gap-2" id="portfolio-filters">
-                    <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-caramel-600 text-sand-100 transition">
-                        Todos (08)
+                    <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-caramel-600 text-sand-100 transition" id="filter-all-btn">
+                        Todos
                     </button>
-                    <button data-filter="casamentos" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
-                        Casamentos
+                    <button data-filter="espetaculos" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
+                        Espetáculos & Shows
                     </button>
-                    <button data-filter="festas" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
-                        15 Anos & Festas
+                    <button data-filter="oficinas" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
+                        Oficinas & Ações
                     </button>
-                    <button data-filter="corporativo" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
-                        Corporativo
+                    <button data-filter="documental" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
+                        Documental
+                    </button>
+                    <button data-filter="esportes" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
+                        Esportes
+                    </button>
+                    <button data-filter="viagens" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-noir-900 text-sand-300 border border-noir-800 hover:border-caramel-600/60 transition">
+                        Rio & Registros
                     </button>
                 </div>
             </div>
 
-            <!-- Grid Editorial de 8 Slots (fotos/trabalho-01.webp a 08.webp) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="portfolio-grid">
-                
-                <!-- Trabalho 01 -->
-                <div data-category="casamentos" onclick="openLightbox(0)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-01.webp" alt="Casamento Clara & Henrique" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Casamentos</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Casamento Clara & Henrique</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Villa Jardins</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-01.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Casamentos • Out 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Clara & Henrique</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 02 -->
-                <div data-category="festas" onclick="openLightbox(1)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-02.webp" alt="15 Anos Sofia Martins" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">15 Anos & Festas</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">15 Anos — Sofia Martins</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Espaço Lumière</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-02.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">15 Anos • Set 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Sofia Martins</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 03 -->
-                <div data-category="corporativo" onclick="openLightbox(2)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-03.webp" alt="Lançamento Coleção Atelier" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Corporativo</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Lançamento de Marca</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Casa Contemporânea</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-03.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Corporativo • Ago 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Lançamento de Marca</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 04 -->
-                <div data-category="festas" onclick="openLightbox(3)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-04.webp" alt="Sunset e Pista Rooftop" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">15 Anos & Festas</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Sunset & Pista Rooftop</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Rooftop Central</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-04.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Festas • Jul 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Sunset Rooftop</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 05 -->
-                <div data-category="casamentos" onclick="openLightbox(4)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-05.webp" alt="Mini Wedding no Campo" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Casamentos</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Mini Wedding no Campo</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Fazenda Serra</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-05.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Casamentos • Jun 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Mini Wedding no Campo</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 06 -->
-                <div data-category="festas" onclick="openLightbox(5)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-06.webp" alt="Celebração 30 Anos Helena" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">15 Anos & Festas</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Jantar & Brinde 30 Anos</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Bistrô Jardim</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-06.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Aniversários • Mai 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Jantar 30 Anos</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 07 -->
-                <div data-category="corporativo" onclick="openLightbox(6)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-07.webp" alt="Summit Mulheres Criativas" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Corporativo</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Palestra & Networking</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Auditório Paulista</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-07.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Corporativo • Abr 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Palestra & Networking</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Trabalho 08 -->
-                <div data-category="festas" onclick="openLightbox(7)" class="portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden">
-                    <!-- Substitua por: <img src="fotos/trabalho-08.webp" alt="Flash Criativo Festa Gala" loading="lazy" class="aspect-[3/4] w-full object-cover rounded-2xl"> -->
-                    <div class="photo-slot aspect-[3/4] w-full rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                        <i data-lucide="camera" class="w-6 h-6 text-caramel-400/80 mb-2"></i>
-                        <span class="text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">15 Anos & Festas</span>
-                        <span class="font-serif text-lg text-sand-100 mt-0.5">Festa & Flash em Movimento</span>
-                        <span class="text-[11px] text-sand-400 mt-0.5 mb-3">Proporção 3:4 • Clube Histórico</span>
-                        <span class="text-[11px] font-mono bg-noir-950/90 text-sand-300 px-3 py-1 rounded-full border border-noir-800">
-                            fotos/trabalho-08.webp
-                        </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-wider text-caramel-400">Festas • Mar 2025</span>
-                            <h4 class="font-serif text-xl text-sand-100 leading-tight">Festa & Flash</h4>
-                        </div>
-                        <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                </div>
-
-            </div>
+            <!-- Grid Editorial preenchido via JavaScript -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="portfolio-grid"></div>
         </div>
     </section>
 
@@ -1684,7 +560,6 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
                 
-                <!-- Passo 01 -->
                 <div class="bg-noir-900 border border-noir-800 rounded-[28px] p-8 relative hover:border-caramel-600/50 transition">
                     <div class="flex items-center justify-between mb-6">
                         <span class="font-serif text-4xl italic text-caramel-400">01.</span>
@@ -1694,11 +569,10 @@
                     </div>
                     <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-2.5">Alinhamento & Roteiro</h3>
                     <p class="text-xs sm:text-sm text-sand-400 leading-relaxed font-light">
-                        Conversamos sobre o cronograma do evento, pessoas importantes, decoração e momentos-chave para que nenhum detalhe passe despercebido.
+                        Conversamos sobre o cronograma do evento, pessoas importantes, programação e momentos-chave para que nenhum detalhe passe despercebido.
                     </p>
                 </div>
 
-                <!-- Passo 02 -->
                 <div class="bg-noir-900 border border-noir-800 rounded-[28px] p-8 relative hover:border-caramel-600/50 transition">
                     <div class="flex items-center justify-between mb-6">
                         <span class="font-serif text-4xl italic text-caramel-400">02.</span>
@@ -1708,11 +582,10 @@
                     </div>
                     <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-2.5">Cobertura Discreta & Ágil</h3>
                     <p class="text-xs sm:text-sm text-sand-400 leading-relaxed font-light">
-                        Chegada antecipada para registrar o ambiente intacto, seguida de acompanhamento leve, respeitando o ritmo natural dos convidados e da festa.
+                        Chegada antecipada para registrar o ambiente e a preparação, seguida de acompanhamento leve, respeitando o ritmo natural do evento.
                     </p>
                 </div>
 
-                <!-- Passo 03 -->
                 <div class="bg-noir-900 border border-noir-800 rounded-[28px] p-8 relative hover:border-caramel-600/50 transition">
                     <div class="flex items-center justify-between mb-6">
                         <span class="font-serif text-4xl italic text-caramel-400">03.</span>
@@ -1722,7 +595,7 @@
                     </div>
                     <h3 class="font-serif text-2xl font-semibold text-sand-100 mb-2.5">Galeria Online & Prévias</h3>
                     <p class="text-xs sm:text-sm text-sand-400 leading-relaxed font-light">
-                        Você recebe uma seleção de prévias em até 24 horas para postar e compartilhar, seguida da galeria completa tratada em alta resolução.
+                        Você recebe uma seleção de prévias em até 24 horas para postar e divulgar, seguida da galeria completa tratada em alta resolução.
                     </p>
                 </div>
 
@@ -1731,7 +604,7 @@
     </section>
 
     <!-- =========================================================================
-         7. SEÇÃO DEPOIMENTOS DE CLIENTES DE EVENTOS
+         7. SEÇÃO DEPOIMENTOS DE CLIENTES
     ========================================================================== -->
     <section id="depoimentos" class="py-20 px-4 sm:px-6 lg:px-8 bg-noir-900/35 border-t border-noir-800/70">
         <div class="max-w-7xl mx-auto">
@@ -1749,18 +622,17 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- Depoimento 1: Noiva -->
                 <div class="bg-noir-900 border border-noir-800 rounded-2xl p-6 flex items-start gap-4 hover:border-caramel-600/50 transition">
                     <div class="w-12 h-12 rounded-xl bg-noir-850 border border-caramel-600/35 flex items-center justify-center text-caramel-400 font-serif text-lg shrink-0">
                         CB
                     </div>
                     <div class="space-y-2">
                         <p class="text-xs sm:text-sm text-sand-300 leading-relaxed italic">
-                            "No dia seguinte ao nosso casamento já recebemos prévias emocionantes! Ela capturou abraços e olhares que nem tínhamos visto na hora."
+                            "No dia seguinte ao evento já recebemos prévias incríveis para divulgar! Ela capturou toda a energia e os detalhes espontâneos."
                         </p>
                         <div>
                             <h4 class="text-sm font-semibold text-sand-100">Camila Borges</h4>
-                            <span class="block text-[11px] text-sand-400">Noiva • Mini Wedding</span>
+                            <span class="block text-[11px] text-sand-400">Produção Cultural</span>
                             <div class="flex items-center gap-1 text-caramel-400 mt-1">
                                 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
                                 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
@@ -1772,18 +644,17 @@
                     </div>
                 </div>
 
-                <!-- Depoimento 2: Mãe de Debutante -->
                 <div class="bg-noir-900 border border-noir-800 rounded-2xl p-6 flex items-start gap-4 hover:border-caramel-600/50 transition">
                     <div class="w-12 h-12 rounded-xl bg-noir-850 border border-caramel-600/35 flex items-center justify-center text-caramel-400 font-serif text-lg shrink-0">
                         PM
                     </div>
                     <div class="space-y-2">
                         <p class="text-xs sm:text-sm text-sand-300 leading-relaxed italic">
-                            "Contratamos para os 15 anos da minha filha e foi a melhor escolha. Deixou todos os convidados à vontade e as fotos da pista ficaram incríveis!"
+                            "Contratamos para a cobertura do nosso torneio e foi a melhor escolha. Registrou cada jogada e a interação dos atletas com muito dinamismo!"
                         </p>
                         <div>
                             <h4 class="text-sm font-semibold text-sand-100">Patrícia Mendes</h4>
-                            <span class="block text-[11px] text-sand-400">Mãe de Debutante • Festa 15 Anos</span>
+                            <span class="block text-[11px] text-sand-400">Organizadora • Torneio Beach Tennis</span>
                             <div class="flex items-center gap-1 text-caramel-400 mt-1">
                                 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
                                 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
@@ -1795,18 +666,17 @@
                     </div>
                 </div>
 
-                <!-- Depoimento 3: Organizador de Evento -->
                 <div class="bg-noir-900 border border-noir-800 rounded-2xl p-6 flex items-start gap-4 hover:border-caramel-600/50 transition">
                     <div class="w-12 h-12 rounded-xl bg-noir-850 border border-caramel-600/35 flex items-center justify-center text-caramel-400 font-serif text-lg shrink-0">
                         LF
                     </div>
                     <div class="space-y-2">
                         <p class="text-xs sm:text-sm text-sand-300 leading-relaxed italic">
-                            "Pontualidade impecável e entrega super rápida para divulgação da nossa marca. Consegue registrar o ambiente e as conexões com muito bom gosto."
+                            "Pontualidade impecável e entrega super rápida para divulgação do nosso projeto. Consegue registrar o ambiente e as pessoas com muito bom gosto."
                         </p>
                         <div>
                             <h4 class="text-sm font-semibold text-sand-100">Lucas Ferreira</h4>
-                            <span class="block text-[11px] text-sand-400">Produtor • Evento Corporativo</span>
+                            <span class="block text-[11px] text-sand-400">Produtor • Oficinas & Eventos</span>
                             <div class="flex items-center gap-1 text-caramel-400 mt-1">
                                 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
                                 <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
@@ -1833,7 +703,6 @@
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     
-                    <!-- Texto de Chamada -->
                     <div class="lg:col-span-5 space-y-4">
                         <div class="flex items-center gap-3">
                             <span class="text-xs font-semibold uppercase tracking-[0.28em] text-caramel-400">Reserve Sua Data</span>
@@ -1864,7 +733,6 @@
                         </div>
                     </div>
 
-                    <!-- Formulário Específico para Eventos (WhatsApp) -->
                     <div class="lg:col-span-7">
                         <form id="whatsapp-form" class="bg-noir-950/85 backdrop-blur-md border border-noir-800 rounded-2xl p-6 sm:p-7 space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1875,10 +743,11 @@
                                 <div>
                                     <label class="block text-xs text-sand-400 mb-1.5">Tipo de Evento *</label>
                                     <select id="event-type" class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 outline-none transition">
-                                        <option value="Casamento / Mini Wedding">Casamento / Mini Wedding</option>
-                                        <option value="Aniversário / 15 Anos">Aniversário / 15 Anos</option>
-                                        <option value="Evento Corporativo / Marca">Evento Corporativo / Marca</option>
-                                        <option value="Festa / Show / Confraternização">Festa / Show / Confraternização</option>
+                                        <option value="Espetáculo / Teatro / Cultura">Espetáculo / Teatro / Cultura</option>
+                                        <option value="Show / Festival / Festa">Show / Festival / Festa</option>
+                                        <option value="Oficina / Workshop / Corporativo">Oficina / Workshop / Corporativo</option>
+                                        <option value="Esportes / Torneio">Esportes / Torneio</option>
+                                        <option value="Casamento / Aniversário / Celebração">Casamento / Aniversário / Celebração</option>
                                         <option value="Outro Evento">Outro Evento</option>
                                     </select>
                                 </div>
@@ -1891,13 +760,13 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs text-sand-400 mb-1.5">Cidade / Local do Evento *</label>
-                                    <input type="text" id="event-location" required placeholder="Ex: São Paulo - Espaço Jardim" class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 placeholder-sand-400/50 outline-none transition">
+                                    <input type="text" id="event-location" required placeholder="Ex: São Paulo - Espaço Cultural" class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 placeholder-sand-400/50 outline-none transition">
                                 </div>
                             </div>
 
                             <div>
                                 <label class="block text-xs text-sand-400 mb-1.5">Detalhes ou Duração Estimada (Opcional)</label>
-                                <input type="text" id="event-notes" placeholder="Ex: Cerimônia e recepção, cerca de 5 horas de cobertura..." class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 placeholder-sand-400/50 outline-none transition">
+                                <input type="text" id="event-notes" placeholder="Ex: Cobertura de evento cultural, cerca de 4 horas..." class="w-full bg-noir-900 border border-noir-800 focus:border-caramel-500 rounded-xl px-4 py-2.5 text-sm text-sand-100 placeholder-sand-400/50 outline-none transition">
                             </div>
 
                             <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-caramel-600 hover:bg-caramel-500 text-sand-100 font-semibold text-sm py-3.5 px-6 rounded-full transition shadow-lg shadow-caramel-600/25">
@@ -1919,7 +788,6 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-noir-800/60">
                 
-                <!-- Logo Rodapé -->
                 <a href="#inicio" class="flex items-center gap-2.5">
                     <i data-lucide="aperture" class="w-5 h-5 text-caramel-400"></i>
                     <span class="font-serif text-xl font-semibold text-sand-100">
@@ -1927,7 +795,6 @@
                     </span>
                 </a>
 
-                <!-- Links Rápidos -->
                 <div class="flex flex-wrap justify-center gap-6 text-xs text-sand-400">
                     <a href="#inicio" class="hover:text-sand-100 transition">Início</a>
                     <a href="#portfolio" class="hover:text-sand-100 transition">Portfólio</a>
@@ -1937,12 +804,11 @@
                     <a href="#contato" class="hover:text-sand-100 transition">Contato</a>
                 </div>
 
-                <!-- Ícones Sociais -->
                 <div class="flex items-center gap-3">
                     <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
                         <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
                     </a>
-                    <a href="#" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
+                    <a href="https://wa.me/5511965950973" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
                         <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                     </a>
                     <a href="#contato" aria-label="Email" class="w-8 h-8 rounded-full bg-noir-900 border border-noir-800 flex items-center justify-center text-sand-400 hover:text-sand-100 hover:border-caramel-500 transition">
@@ -1959,28 +825,26 @@
     </footer>
 
     <!-- =========================================================================
-         MODAL LIGHTBOX COM NAVEGAÇÃO ENTRE OS TRABALHOS
+         MODAL LIGHTBOX COM VISUALIZAÇÃO REAL E NAVEGAÇÃO
     ========================================================================== -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-noir-950/95 backdrop-blur-lg flex items-center justify-center p-4">
         <button onclick="closeLightbox()" aria-label="Fechar visualização" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-noir-900 border border-noir-800 text-sand-200 hover:text-white flex items-center justify-center transition z-10">
             <i data-lucide="x" class="w-5 h-5"></i>
         </button>
 
-        <!-- Seta Anterior -->
         <button onclick="navigateLightbox(-1)" aria-label="Foto anterior" class="hidden sm:flex absolute left-6 w-11 h-11 rounded-full bg-noir-900 border border-noir-800 hover:border-caramel-500 text-sand-200 hover:text-white items-center justify-center transition z-10">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
 
-        <div class="max-w-3xl w-full bg-noir-900 border border-noir-800 rounded-3xl p-4 sm:p-6 text-center space-y-4 shadow-2xl">
-            <div class="photo-slot aspect-[4/3] w-full rounded-2xl flex flex-col items-center justify-center p-8">
-                <i data-lucide="camera" class="w-12 h-12 text-caramel-400 mb-3"></i>
-                <p class="font-serif text-2xl text-sand-100" id="lightbox-title">Nome do Evento</p>
-                <p class="text-xs text-sand-400 mt-1">
-                    Salve a imagem como <code id="lightbox-path" class="text-caramel-400 bg-noir-950 px-2 py-0.5 rounded">fotos/trabalho-01.webp</code> para exibi-la aqui em alta resolução.
-                </p>
+        <div class="max-w-4xl w-full bg-noir-900 border border-noir-800 rounded-3xl p-4 sm:p-5 space-y-4 shadow-2xl">
+            <div class="w-full max-h-[72vh] rounded-2xl overflow-hidden bg-noir-950 flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto max-w-full object-contain">
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3 px-2">
-                <span id="lightbox-category" class="text-xs uppercase tracking-widest text-caramel-400 font-semibold">Categoria • Local</span>
+                <div>
+                    <span id="lightbox-category" class="block text-[11px] uppercase tracking-widest text-caramel-400 font-semibold">Categoria</span>
+                    <h4 id="lightbox-title" class="font-serif text-xl text-sand-100">Título da Foto</h4>
+                </div>
                 <div class="flex items-center gap-3 sm:hidden">
                     <button onclick="navigateLightbox(-1)" class="px-3 py-1.5 rounded-full bg-noir-850 border border-noir-800 text-xs text-sand-200">← Anterior</button>
                     <button onclick="navigateLightbox(1)" class="px-3 py-1.5 rounded-full bg-noir-850 border border-noir-800 text-xs text-sand-200">Próxima →</button>
@@ -1991,19 +855,15 @@
             </div>
         </div>
 
-        <!-- Seta Próxima -->
         <button onclick="navigateLightbox(1)" aria-label="Próxima foto" class="hidden sm:flex absolute right-6 w-11 h-11 rounded-full bg-noir-900 border border-noir-800 hover:border-caramel-500 text-sand-200 hover:text-white items-center justify-center transition z-10">
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
     </div>
 
     <!-- =========================================================================
-         SCRIPTS DE INTERATIVIDADE
+         SCRIPTS DE INTERATIVIDADE & GALERIA GERAL
     ========================================================================== -->
     <script>
-        // Inicializa os ícones Lucide
-        lucide.createIcons();
-
         // 1. Menu Mobile Toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -2015,7 +875,153 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // 2. Filtro de Categorias do Portfólio de Eventos
+        // 2. Galeria Geral completa (incluindo fotos dos destaques/cards e 'beach' logo após 'manifestacao')
+        const trabalhosData = [];
+
+        // Espetáculos & Shows: forro-cirsence (1..7), quando-acordei (1..9 + quando-acordei), tigela (1..6), veigh (1..4)
+        for (let i = 1; i <= 7; i++) {
+            trabalhosData.push({
+                title: `Forró Circense — Cena 0${i}`,
+                category: 'espetaculos',
+                categoryLabel: 'Espetáculos & Shows',
+                src: `fotos/forro-cirsence (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        for (let i = 1; i <= 9; i++) {
+            trabalhosData.push({
+                title: `Quando Acordei — Cena 0${i}`,
+                category: 'espetaculos',
+                categoryLabel: 'Espetáculos & Shows',
+                src: `fotos/quando-acordei (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        trabalhosData.push({
+            title: 'Quando Acordei — Destaque',
+            category: 'espetaculos',
+            categoryLabel: 'Espetáculos & Shows',
+            src: 'fotos/quando-acordei.webp',
+            posClass: 'object-top'
+        });
+
+        for (let i = 1; i <= 6; i++) {
+            trabalhosData.push({
+                title: `Tigela — Registro 0${i}`,
+                category: 'espetaculos',
+                categoryLabel: 'Espetáculos & Shows',
+                src: `fotos/tigela (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        for (let i = 1; i <= 4; i++) {
+            trabalhosData.push({
+                title: `Show Veigh — Palco 0${i}`,
+                category: 'espetaculos',
+                categoryLabel: 'Espetáculos & Shows',
+                src: `fotos/veigh (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        // Oficinas & Ações: oficina (1..19)
+        for (let i = 1; i <= 19; i++) {
+            trabalhosData.push({
+                title: `Oficina & Ação — Registro ${String(i).padStart(2, '0')}`,
+                category: 'oficinas',
+                categoryLabel: 'Oficinas & Ações',
+                src: `fotos/oficina (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        // Documental: manifestacao (1..3)
+        for (let i = 1; i <= 3; i++) {
+            trabalhosData.push({
+                title: `Manifestação — Registro 0${i}`,
+                category: 'documental',
+                categoryLabel: 'Documental',
+                src: `fotos/manifestacao (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        // Esportes logo após manifestacao: beach (1..18) e futebol (1..3)
+        for (let i = 1; i <= 18; i++) {
+            trabalhosData.push({
+                title: `Beach Tennis — Lance ${String(i).padStart(2, '0')}`,
+                category: 'esportes',
+                categoryLabel: 'Esportes',
+                src: `fotos/beach (${i}).webp`,
+                posClass: 'object-[50%_15%]'
+            });
+        }
+
+        for (let i = 1; i <= 3; i++) {
+            trabalhosData.push({
+                title: `Futebol — Lance 0${i}`,
+                category: 'esportes',
+                categoryLabel: 'Esportes',
+                src: `fotos/futebol (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        // Rio & Registros: rio (1..6), IMG_0251, IMG_0257
+        for (let i = 1; i <= 6; i++) {
+            trabalhosData.push({
+                title: `Rio — Registro 0${i}`,
+                category: 'viagens',
+                categoryLabel: 'Rio & Registros',
+                src: `fotos/rio (${i}).webp`,
+                posClass: 'object-top'
+            });
+        }
+
+        ['IMG_0251', 'IMG_0257'].forEach((nome) => {
+            trabalhosData.push({
+                title: `Registro — ${nome}`,
+                category: 'viagens',
+                categoryLabel: 'Rio & Registros',
+                src: `fotos/${nome}.webp`,
+                posClass: 'object-top'
+            });
+        });
+
+        // Atualiza contador do botão "Todos"
+        document.getElementById('filter-all-btn').textContent = `Todos (${trabalhosData.length})`;
+
+        // Renderiza os cards da galeria
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        trabalhosData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.setAttribute('data-category', item.category);
+            card.className = 'portfolio-item group cursor-pointer relative rounded-2xl overflow-hidden bg-noir-900 border border-noir-800 hover:border-caramel-600/60 transition-all duration-300';
+            card.onclick = () => openLightbox(index);
+            card.innerHTML = `
+                <div class="aspect-[3/4] w-full overflow-hidden bg-noir-950">
+                    <img src="${encodeURI(item.src)}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover ${item.posClass} group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-caramel-400 font-semibold">${item.categoryLabel}</span>
+                        <h4 class="font-serif text-xl text-sand-100 leading-tight">${item.title}</h4>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-caramel-600 text-sand-100 flex items-center justify-center shrink-0">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    </span>
+                </div>
+            `;
+            portfolioGrid.appendChild(card);
+        });
+
+        // Inicializa todos os ícones Lucide
+        lucide.createIcons();
+
+        // 3. Filtro de Categorias do Portfólio
         const filterButtons = document.querySelectorAll('.filter-btn');
         const portfolioItems = document.querySelectorAll('.portfolio-item');
 
@@ -2040,20 +1046,10 @@
             });
         });
 
-        // 3. Lightbox Modal com Navegação
-        const trabalhosData = [
-            { title: 'Casamento Clara & Henrique', info: 'Casamentos • Villa Jardins — Out/2025', path: 'fotos/trabalho-01.webp' },
-            { title: '15 Anos — Sofia Martins', info: '15 Anos & Festas • Espaço Lumière — Set/2025', path: 'fotos/trabalho-02.webp' },
-            { title: 'Lançamento Coleção Atelier', info: 'Corporativo • Casa Contemporânea — Ago/2025', path: 'fotos/trabalho-03.webp' },
-            { title: 'Sunset & Pista Rooftop', info: '15 Anos & Festas • Rooftop Central — Jul/2025', path: 'fotos/trabalho-04.webp' },
-            { title: 'Mini Wedding no Campo', info: 'Casamentos • Fazenda Serra — Jun/2025', path: 'fotos/trabalho-05.webp' },
-            { title: 'Jantar & Brinde 30 Anos', info: '15 Anos & Festas • Bistrô Jardim — Mai/2025', path: 'fotos/trabalho-06.webp' },
-            { title: 'Summit Mulheres Criativas', info: 'Corporativo • Auditório Paulista — Abr/2025', path: 'fotos/trabalho-07.webp' },
-            { title: 'Festa & Flash em Movimento', info: '15 Anos & Festas • Clube Histórico — Mar/2025', path: 'fotos/trabalho-08.webp' }
-        ];
+        // 4. Lightbox Modal com Navegação
         let currentLightboxIndex = 0;
-
         const lightbox = document.getElementById('lightbox-modal');
+
         function openLightbox(index) {
             currentLightboxIndex = index;
             updateLightboxContent();
@@ -2063,9 +1059,11 @@
 
         function updateLightboxContent() {
             const item = trabalhosData[currentLightboxIndex];
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.src = encodeURI(item.src);
+            imgEl.alt = item.title;
             document.getElementById('lightbox-title').textContent = item.title;
-            document.getElementById('lightbox-category').textContent = item.info;
-            document.getElementById('lightbox-path').textContent = item.path;
+            document.getElementById('lightbox-category').textContent = item.categoryLabel;
         }
 
         function navigateLightbox(step) {
@@ -2081,6 +1079,7 @@
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
+
         document.addEventListener('keydown', (e) => {
             if (lightbox.classList.contains('hidden')) return;
             if (e.key === 'Escape') closeLightbox();
@@ -2088,14 +1087,13 @@
             if (e.key === 'ArrowRight') navigateLightbox(1);
         });
 
-        // Pré-seleciona o tipo de evento ao clicar na seta de um card de especialidade
         function selecionarTipoEvento(tipo) {
             const select = document.getElementById('event-type');
             if (select) select.value = tipo;
         }
 
-        // 4. Envio direto para WhatsApp com Data, Local e Observações
-        const SEU_WHATSAPP = "5511999999999"; // <-- TROQUE PELO SEU NÚMERO COM DDD (Ex: 5511988887777)
+        // 5. Envio direto para WhatsApp (11 96595-0973)
+        const SEU_WHATSAPP = "5511965950973";
 
         document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
             e.preventDefault();
